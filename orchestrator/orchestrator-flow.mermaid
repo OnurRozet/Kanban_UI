@@ -1,0 +1,37 @@
+stateDiagram-v2
+    [*] --> jiraBacklog
+    jiraBacklog --> analysis: START
+
+    analysis --> waitingForUser: PO needs_input
+    analysis --> analysisCompleted: PO ok
+    waitingForUser --> analysis: USER_RESPONDED
+
+    analysisCompleted --> inDevelopment: PROCEED
+    inDevelopment --> developmentCompleted: dev ok
+    developmentCompleted --> inReview: PROCEED
+
+    inReview --> changesRequested: review changes_requested
+    inReview --> reviewCompleted: review approve
+    changesRequested --> inDevelopment: PROCEED
+
+    reviewCompleted --> readyForUat: PROCEED
+    readyForUat --> awaitingJiraUpdate: APPROVE_JIRA_UAT
+    awaitingJiraUpdate --> readyForUat: Jira = UAT
+    readyForUat --> localDone: MOVE_TO_DONE
+    localDone --> [*]
+
+    note right of analysis
+        PO / Developer / Reviewer
+        bu In-state'lerde invoke edilir
+    end note
+
+    note right of readyForUat
+        Onay kapısı:
+        gercek Jira'ya yazma
+        sadece buradan gecer
+    end note
+
+    note left of changesRequested
+        Reviewer dongusu:
+        bloker/major -> tekrar dev
+    end note

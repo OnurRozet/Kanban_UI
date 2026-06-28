@@ -1,0 +1,21 @@
+{
+  "name": "task-orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI destekli Jira task lifecycle orchestrator (XState v5) + Jira Connector",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "tsx --env-file=.env src/server.ts"
+  },
+  "dependencies": {
+    "xstate": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.0"
+  }
+}
