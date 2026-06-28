@@ -331,20 +331,14 @@ const server = createServer(async (req: IncomingMessage, res: ServerResponse) =>
         await git(`git checkout -b ${safeBranch}`);
       }
 
-      // Dosyaları yaz
+      // Dosyaları yaz (commit yok — kullanıcı review edip kendisi commit atar)
       for (const f of files) {
         const absPath = join(projectPath, f.path.replace(/^\//, ''));
         await mkdir(dirname(absPath), { recursive: true });
         await writeFile(absPath, f.content, 'utf8');
       }
 
-      // Staged + commit
-      await git('git add -A');
-      const msg = commitMessage || `${taskKey}: AI tarafından üretilen değişiklik`;
-      const safeMsg = msg.replace(/"/g, "'");
-      await git(`git commit -m "${safeMsg}"`);
-
-      console.log(`[kokpit] Git apply → ${safeBranch} | ${files.length} dosya | ${taskKey}`);
+      console.log(`[kokpit] Git apply → ${safeBranch} | ${files.length} dosya yazıldı | ${taskKey}`);
       send(res, 200, { ok: true, branch: safeBranch, filesChanged: files.length });
     } catch (err: any) {
       console.error('[kokpit] Git apply hatası:', err.message);
